@@ -1,0 +1,322 @@
+/* mis variables reutilizables*/
+
+:root{
+
+    /* Paleta de colores*/
+    
+    --white: #FFFFFF; 
+    --black: #212121;
+    --primary: #ffc107;
+    --segundary: #0097a7;
+    --grisclaro: #dfe9f3;
+    --gris: #757575;
+
+    /*fuente*/
+    --ff-fuente: "Outfit", sans-serif;
+    --fz-fuente: 3.8rem;
+    --fw-normal: 400;
+    --fw-bold: 700;
+
+}
+
+/* Hack para hacer reset*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;          /*esto es parte del hack de css box model*/
+}           
+
+/*Hack para trabajar con rem*/
+
+html{
+    font-size: 62.5%; /* hack para que 1 rem sea igual a 10px y no 16 que viene por defecto*/
+    box-sizing: border-box; /* hack para css box model y evitar que los tamaños se sumen y le den un valor no deseado a los elementos*/
+    scroll-snap-type: y mandatory;  /*efecto para el scroll en la web*/
+}
+
+/*valores que se le asigna a este efecto del scroll*/
+.servicios,
+.nav_principal,
+.formulario{
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+/* etiquetas mas genericas del contenido*/
+body{
+    font-size: 16px;
+    font-family: var(--ff-fuente);
+    background-image: linear-gradient(to top, var(--grisclaro) 0%, var(--white) 100% );
+}
+
+h1{
+    font-size: 3.8rem;
+}
+h2{
+    font-size: 2.8rem;
+}
+h3{
+    font-size: 1.8rem;
+}
+
+h1,h2,h3{
+    text-align: center;
+}
+
+.sombra{
+    -moz-box-shadow: 0px 5px 15px 0px rgba(133,133,133,1);
+    box-shadow: 0px 5px 15px 0px rgba(133,133,133,1);
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 0.5rem;
+}
+
+/*header y titulo de la pagina web*/
+.titulo{
+    text-align: center;
+}
+.titulo span{
+    font-size: 2rem;
+    
+}
+
+/*Barra de navegacion de la web*/
+
+.nav_bg{
+    background-color: var(--segundary);
+}
+.contenedor{                /*Contenedor reutilizable para centrar contenido en la web*/
+    max-width: 120rem;
+    margin: 0 auto;
+}
+.nav_principal{
+    display: flex;
+    flex-direction: column;
+    
+}
+@media (min-width:480px) {
+.nav_principal{
+    flex-direction: row;
+        justify-content:space-between;
+
+}
+
+}
+.nav_principal a {      /*modificacion especifica a los enlaces de nuestro menu de navegacion*/
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 2rem;
+    font-weight: var(--fw-bold);
+    padding: 1rem;
+    
+}
+.nav_principal a:hover{         /*hover es una pseudoclase que se usa para darle una accion para "despues" de que el mouse este o pase por el*/
+    background-color: var(--primary);
+    color: var(--black);
+    
+    
+}
+
+/*Seccion del Hero*/
+
+.hero{           /*aca usamos las propiedades para agregar imagenes con CSS y se utilizo tambien el "position: Relative y Absolute*/
+    background-image: url(../img/hero.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 45rem;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.contenido-hero{  /* ubicamos el contenido centrado en el espacio del hero y agregamos un fondo difuminado al 70%*/
+    position: absolute;
+    background-color: rgb(0 0 0 / 70% );
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+}
+.contenido-hero h2,
+.contenido-hero p{
+    color: var(--white);
+}
+.contenido-hero h2{
+    margin-bottom: 2rem;
+}
+.ubicacion{
+    display: flex;
+    align-items: flex-end;
+}
+.boton{  /*dimos estilos al boton el cual fue reutilizable tambien para el boton del formulario*/
+    color: var(--white);
+    text-decoration: none;
+    margin-top: 3.5rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 2rem;
+    background-color: var(--segundary);
+    padding: 1rem 3rem;
+    border-radius: 0.5rem;
+    width: 90%;
+    text-align: center;
+    border: none;
+}
+
+.boton:hover{ /*esto lo use para el boton del formulario para darle ese efecto del mouse que pierde al darle estilos al input*/
+    cursor: pointer;
+}
+
+@media (min-width: 480px) {  /* este mq lo utilizo para que en pantallas grandes no se extienda y use su ancho por defecto*/
+    .boton{
+        width: auto;
+    }
+}
+
+@media (min-width:480px ) {  /*aca uso este mq para darle estilos de grid y dividir estas casillas en 3 columnas para pantallas grandes*/
+    .servicios{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;
+}
+}
+
+/*Seccion de Servicios*/
+
+.servicio{  /*aca le doy flex para que como padre me centre el contenido de cada casilla hijo*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.servicio h3{ 
+    color: var(--segundary);
+    font-weight: normal;
+    margin: 2rem 0;
+}
+
+.servicio p {
+    line-height: 2;
+    text-align: center;
+}
+
+.servicio .icono{ /*aca le vuelvo a dar flex ahora para centrar especificamente a los hijos "iconos" del contenid en su propio espacio*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15rem;
+    height: 15rem;
+    background-color: var(--primary);
+    border-radius: 50%;
+    
+}
+
+/*Seccion de Contacto*/
+
+.seccion-contacto h2{
+    margin: 2rem 0;
+
+}
+
+.formulario{        /*Estilos para el padre "espacio" del contenigo general del formulario*/
+    background-color: var(--gris);
+    width: min(60rem, 100%);
+    padding: 2rem;
+    margin: 0 auto;
+    border-radius: .5rem;
+    
+    
+    
+}
+
+
+.formulario fieldset{
+    border: none;
+
+}
+
+.formulario legend{
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 2rem;
+
+}
+
+
+
+@media (min-width: 768px) { /*mq se utilizo para darle grid y poder */
+
+    .contenedor-campos{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto auto 20rem;
+    column-gap: 1rem;
+}
+
+.campo:nth-child(3),  /*":nth-child" es  un pseudoselector que funciona para escoger un o unos hijos o elementos especificos del mismo padre o clase*/
+.campo:nth-child(4){
+    grid-column: 1 / 3;
+}
+}
+
+.campo{
+    margin-bottom: 1rem;
+}
+
+.campo label{
+    color: var(--white);
+    font-weight: bold;
+    margin-bottom: .5rem;
+    display: block;
+}
+
+.campo textarea{
+    height: 20rem;
+}
+
+.input-text{
+    width: 100%;
+    border: none;
+    padding: 1.5rem;
+    border-radius: .5rem;
+}
+
+.enviar{
+    display: flex;
+    justify-content: flex-end;
+}
+.enviar .boton{
+    width: 100%;}
+
+@media (min-width: 768px) {     /* este mq lo utilizo para que en pantallas grandes no se extienda y use su ancho por defecto*/
+.enviar .boton{
+    width: auto;
+}
+}
+
+/*Seccion de Footer*/
+
+.footer{
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--gris);
+}
+
+
+
+
+
+
